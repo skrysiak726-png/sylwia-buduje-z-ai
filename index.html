@@ -301,14 +301,14 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
     var data = {};
     new FormData(form).forEach(function (v, k) { if (k !== '_next' && k !== '_honey') data[k] = v; });
     btn.disabled = true; btn.textContent = 'Wysyłanie…'; btn.style.opacity = '0.7';
-    status.textContent = ''; 
+    status.style.color = '#4A4C57'; status.textContent = 'Wysyłam wiadomość — może to potrwać do minuty, nie zamykaj strony.';
     fetch('https://formsubmit.co/ajax/skrysiak726@gmail.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+    }).then(function (r) { return r.text().then(function (t) { return { ok: r.ok, t: t || '' }; }); })
       .then(function (res) {
-        if (res.ok && String(res.j.success) === 'true') {
+        if (res.ok && !/"success"s*:s*"?false/.test(res.t)) {
           form.reset();
           status.style.color = '#15803D';
           status.textContent = 'Dziękuję! Wiadomość została wysłana — odezwę się w ciągu jednego dnia roboczego.';
