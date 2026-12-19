@@ -267,6 +267,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <form id="formularz" action="https://formsubmit.co/skrysiak726@gmail.com" method="POST" style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E4DDF2; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
 <input type="hidden" name="_subject" value="Nowa wiadomość ze strony">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_next" value="https://skrysiak726-png.github.io/sylwia-buduje-z-ai/dziekuje.html">
 <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Imię i nazwisko<input type="text" name="imie" autocomplete="name" required style="font: inherit; font-weight: 400; padding: 14px; border: 1px solid #CFC4E6; border-radius: 12px; background: #FBFAFE"></label>
@@ -275,6 +276,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Co Cię interesuje?<select name="usluga" style="font: inherit; font-weight: 400; padding: 14px; border: 1px solid #CFC4E6; border-radius: 12px; background: #FBFAFE"><option>Strony widoczne w Google i ChatGPT</option><option>Agenci AI</option><option>Systemy CRM</option><option>Generator karuzel na social media</option><option>Osobisty asystent AI w telefonie</option><option>Sekretarka głosowa AI</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Wiadomość<textarea name="wiadomosc" rows="4" required style="font: inherit; font-weight: 400; padding: 14px; border: 1px solid #CFC4E6; border-radius: 12px; background: #FBFAFE; resize: vertical"></textarea></label>
 <button type="submit" style="font: inherit; font-weight: 600; background: #6D28D9; color: #FFFFFF; border: 0; padding: 16px; border-radius: 999px; cursor: pointer">Wyślij wiadomość</button>
+<p id="form-status" role="status" aria-live="polite" style="margin: 0; font-size: 15px; font-weight: 600; min-height: 22px"></p>
 </form>
 </section>
 
@@ -285,5 +287,40 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </div>
 </footer>
 </div>
+
+<script>
+(function () {
+  var form = document.getElementById('formularz');
+  if (!form || !window.fetch) return;
+  var status = document.getElementById('form-status');
+  var btn = form.querySelector('button[type="submit"]');
+  var label = btn.textContent;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form._honey && form._honey.value) return;
+    var data = {};
+    new FormData(form).forEach(function (v, k) { if (k !== '_next' && k !== '_honey') data[k] = v; });
+    btn.disabled = true; btn.textContent = 'Wysyłanie…'; btn.style.opacity = '0.7';
+    status.textContent = ''; 
+    fetch('https://formsubmit.co/ajax/skrysiak726@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && String(res.j.success) === 'true') {
+          form.reset();
+          status.style.color = '#15803D';
+          status.textContent = 'Dziękuję! Wiadomość została wysłana — odezwę się w ciągu jednego dnia roboczego.';
+        } else { throw new Error('fail'); }
+      })
+      .catch(function () {
+        status.style.color = '#B91C1C';
+        status.textContent = 'Nie udało się wysłać wiadomości. Spróbuj ponownie albo napisz na WhatsApp.';
+      })
+      .then(function () { btn.disabled = false; btn.textContent = label; btn.style.opacity = ''; });
+  });
+})();
+</script>
 </body>
 </html>
