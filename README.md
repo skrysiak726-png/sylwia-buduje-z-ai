@@ -18,11 +18,11 @@ Strona z usługami: strony widoczne w Google i ChatGPT, agenci AI, systemy CRM, 
    - Plik `.nojekyll` jest ukryty: jeśli go nie widzisz, strona i tak zadziała.
 4. Wejdź w **Settings → Pages**. W „Source” wybierz **Deploy from a branch**, branch **main**, folder **/ (root)**, kliknij **Save**.
 5. Po 1–2 minutach strona będzie pod adresem:
-   `https://skrysiak726-png.github.io/sylwia-buduje-z-ai/`
+   `https://sylwiabudujezai.com/`
 
 ## Ważne po pierwszym uruchomieniu
 
-- **Adres strony:** https://skrysiak726-png.github.io/sylwia-buduje-z-ai/ — przy zmianie na własną domenę trzeba go podmienić w plikach `index.html`, `en/index.html`, `sitemap.xml`, `robots.txt`, `llms.txt`.
+- **Adres strony:** https://sylwiabudujezai.com/ — przy zmianie na własną domenę trzeba go podmienić w plikach `index.html`, `en/index.html`, `sitemap.xml`, `robots.txt`, `llms.txt`.
 - **Formularz kontaktowy** wysyła wiadomości na skrysiak726@gmail.com przez darmową usługę FormSubmit. Przy **pierwszym** wysłaniu formularza przyjdzie email z prośbą o aktywację: kliknij link w tym mailu, potem wiadomości będą przychodzić normalnie.
 - **Google:** dodaj stronę w Google Search Console (search.google.com/search-console) i zgłoś plik `sitemap.xml`, żeby Google szybciej ją zaindeksował.
 - **Własna domena** (np. sylwiabudujezai.pl): w **Settings → Pages → Custom domain** wpisz domenę i ustaw rekordy DNS u swojego dostawcy domeny.
